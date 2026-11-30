@@ -97,12 +97,6 @@ parameters:
 			path: src/Client.php
 
 		-
-			message: '#^Method Swis\\McpClient\\Client\:\:sendRequest\(\) should return React\\Promise\\PromiseInterface\<array\|bool\|Exception\|float\|int\|string\> but returns React\\Promise\\PromiseInterface\<mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Client.php
-
-		-
 			message: '#^Parameter \#1 \$inputStream of class Swis\\McpClient\\Transporters\\StdioTransporter constructor expects resource\|string\|null, resource\|false given\.$#'
 			identifier: argument.type
 			count: 1
@@ -373,6 +367,12 @@ parameters:
 			path: src/Results/ListToolsResult.php
 
 		-
+			message: '#^Offset ''blob'' on array\{blob\: string, uri\: string, mimeType\?\: string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: src/Results/ReadResourceResult.php
+
+		-
 			message: '#^Method Swis\\McpClient\\Results\\ResultFactory\:\:createFromResponse\(\) has parameter \$responseData with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -395,6 +395,12 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Results/ResultInterface.php
+
+		-
+			message: '#^Offset ''blob'' on array\{blob\: string, uri\: string, mimeType\?\: string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: src/Schema/Content/EmbeddedResource.php
 
 		-
 			message: '#^Match arm comparison between ''resource'' and ''resource'' is always true\.$#'

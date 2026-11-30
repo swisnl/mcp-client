@@ -140,7 +140,9 @@ class SseTransporter extends AbstractTransporter
 
     protected function afterInitialization(): void
     {
-        $this->doSendRequest(new InitializedNotificationRequest());
+        $this->doSendRequest(new InitializedNotificationRequest())->then(null, function (\Throwable $e): void {
+            $this->logger->warning('MCP initialized notification failed', ['error' => $e->getMessage()]);
+        });
     }
 
     /**

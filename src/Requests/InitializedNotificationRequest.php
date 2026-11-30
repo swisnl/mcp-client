@@ -29,4 +29,15 @@ class InitializedNotificationRequest extends BaseRequest
 
         return $params;
     }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function jsonSerialize(): array
+    {
+        $data = parent::jsonSerialize();
+        unset($data['id']);
+
+        return $data;
+    }
 }
