@@ -140,8 +140,6 @@ class SseTransporter extends AbstractTransporter
 
     protected function afterInitialization(): void
     {
-        // Nobody awaits this promise, so without a handler a failure surfaces as an unhandled
-        // rejection during a later, unrelated await on the shared loop.
         $this->doSendRequest(new InitializedNotificationRequest())->then(null, function (\Throwable $e): void {
             $this->logger->warning('MCP initialized notification failed', ['error' => $e->getMessage()]);
         });

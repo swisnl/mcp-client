@@ -31,8 +31,6 @@ class InitializedNotificationRequest extends BaseRequest
     }
 
     /**
-     * A JSON-RPC notification carries no id; servers treat a message with an id as a request.
-     *
      * @return array<string, mixed>
      */
     public function jsonSerialize(): array
