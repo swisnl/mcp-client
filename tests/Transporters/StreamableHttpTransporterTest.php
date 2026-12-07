@@ -135,9 +135,7 @@ class StreamableHttpTransporterTest extends TestCase
             'result' => ['pong' => true],
         ], JSON_THROW_ON_ERROR);
 
-        $responseWithStream = $this->createMock(ResponseInterface::class);
-        $responseWithStream->method('getBody')->willReturn($stream);
-        $responseWithStream->method('getHeaderLine')->with('Content-Type')->willReturn('application/json');
+        $responseWithStream = new Response(200, ['Content-Type' => 'application/json'], $stream);
 
         $transporter = new class ('https://example.com/mcp', $responseWithStream) extends StreamableHttpTransporter {
             private ResponseInterface $nextResponse;
@@ -246,9 +244,7 @@ class StreamableHttpTransporterTest extends TestCase
     {
         $requestId = 'req-err-' . bin2hex(random_bytes(4));
         $stream = new ThroughStream();
-        $responseWithStream = $this->createMock(ResponseInterface::class);
-        $responseWithStream->method('getBody')->willReturn($stream);
-        $responseWithStream->method('getHeaderLine')->with('Content-Type')->willReturn('application/json');
+        $responseWithStream = new Response(200, ['Content-Type' => 'application/json'], $stream);
 
         $transporter = new class ('https://example.com/mcp', $responseWithStream) extends StreamableHttpTransporter {
             private ResponseInterface $nextResponse;
@@ -302,9 +298,7 @@ class StreamableHttpTransporterTest extends TestCase
     {
         $requestId = 'req-close-' . bin2hex(random_bytes(4));
         $stream = new ThroughStream();
-        $responseWithStream = $this->createMock(ResponseInterface::class);
-        $responseWithStream->method('getBody')->willReturn($stream);
-        $responseWithStream->method('getHeaderLine')->with('Content-Type')->willReturn('application/json');
+        $responseWithStream = new Response(200, ['Content-Type' => 'application/json'], $stream);
 
         $transporter = new class ('https://example.com/mcp', $responseWithStream) extends StreamableHttpTransporter {
             private ResponseInterface $nextResponse;
