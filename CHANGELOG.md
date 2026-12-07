@@ -2,6 +2,21 @@
 
 All notable changes to `mcp-client` will be documented in this file.
 
+## 0.7.1 - 2026-12-07
+
+### What's Changed
+
+* build(deps): bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/swisnl/mcp-client/pull/20
+* build(deps): bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/swisnl/mcp-client/pull/21
+* build(deps): bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/swisnl/mcp-client/pull/22
+* fix: send the initialized notification without an id and handle failures by @jely2002 in https://github.com/swisnl/mcp-client/pull/27
+
+### New Contributors
+
+* @jely2002 made their first contribution in https://github.com/swisnl/mcp-client/pull/27
+
+**Full Changelog**: https://github.com/swisnl/mcp-client/compare/0.7.0...0.7.1
+
 ## 0.7.0 - 2026-03-02
 
 ### What's Changed
